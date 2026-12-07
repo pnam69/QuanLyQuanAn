@@ -9,7 +9,6 @@
         <div class="col-md-8 col-lg-6">
             <div class="card shadow-sm border-0 rounded-lg">
                 
-                <!-- Tiêu đề Header -->
                 <div class="card-header bg-white border-bottom pt-4 pb-3 px-4">
                     <div class="d-flex align-items-center">
                         <div class="bg-success bg-opacity-10 text-success rounded p-2 me-3">
@@ -27,7 +26,6 @@
 
                 <div class="card-body p-4">
                     
-                    <!-- Thông báo lỗi nếu có -->
                     @if (TempData["Error"] != null)
                     {
                         <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-4" role="alert">
@@ -39,7 +37,6 @@
                         </div>
                     }
 
-                    <!-- Khối tóm tắt thông tin đơn hàng -->
                     <div class="bg-light rounded p-4 mb-4 border">
                         <h6 class="fw-bold text-secondary mb-3 text-uppercase small">Tóm tắt đơn hàng</h6>
                         <ul class="list-group list-group-flush bg-transparent">
@@ -60,13 +57,11 @@
                         </ul>
                     </div>
 
-                    <!-- Form Thanh Toán -->
                     <form asp-action="Create" method="post">
                         @Html.AntiForgeryToken()
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
                         <input type="hidden" name="MaDon" value="@donHang?.MaDon" />
 
-                        <!-- Select: Phương thức thanh toán -->
                         <div class="mb-4">
                             <label class="form-label fw-semibold text-secondary small">PHƯƠNG THỨC THANH TOÁN</label>
                             <div class="input-group">
@@ -85,7 +80,6 @@
 
                         <hr class="text-muted my-4" />
 
-                        <!-- Nút Điều Hướng & Submit -->
                         <div class="d-flex justify-content-end gap-2">
                             <a asp-controller="DonHang" asp-action="Details" asp-route-id="@donHang?.MaDon" class="btn btn-light border px-4">Quay lại</a>
                             <button type="submit" class="btn btn-success px-4 shadow-sm">

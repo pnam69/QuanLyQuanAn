@@ -106,7 +106,7 @@ namespace QuanLyQuanAn.Controllers
             }
 
             if (PhuongThuc != "Tiền mặt" &&
-                PhuongThuc != "Chuyển khoản BIDV")
+                PhuongThuc != "Chuyển khoản")
             {
                 await transaction.RollbackAsync();
 
@@ -166,7 +166,7 @@ namespace QuanLyQuanAn.Controllers
             }
 
             if (donHang.ThanhToan == null ||
-                donHang.ThanhToan.PhuongThuc != "Chuyển khoản BIDV" ||
+                donHang.ThanhToan.PhuongThuc != "Chuyển khoản" ||
                 donHang.ThanhToan.TrangThai != "Chờ thanh toán")
             {
                 return RedirectToAction(nameof(Create),
